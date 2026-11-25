@@ -65,7 +65,7 @@ topology:
     - vlan.access: customer
       interfaces:
         - node: pc1
-          ifname: eth0
+          ifname: eth1
           ipv4: 192.168.1.1/24
         - node: ce1
           ifname: ge-0/0/0
@@ -98,6 +98,6 @@ topology:
         - node: ce2
           ifname: ge-0/0/1
         - node: pc2
-          ifname: eth0
+          ifname: eth1
           ipv4: 192.168.1.2/24
 ---

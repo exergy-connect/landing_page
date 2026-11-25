@@ -1,0 +1,1 @@
+async function r(){return null}function t(){return null}function i(){return[]}function a(e){return e}function n(){throw new Error("Backend connections are unavailable in this browser-only build")}var c=n,s=n,u=n,o=class{constructor(){n()}};export{r as a,t as b,i as c,a as d,c as e,s as f,u as g,o as h};

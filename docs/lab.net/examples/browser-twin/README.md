@@ -13,7 +13,7 @@ network_validation/Containerlab. It creates:
 Choose **Browser twin with native FRR** in exergy-lab.net. Loading it immediately opens
 `ws://192.168.121.102:4242/twin1`, using the management pool and node ID from the
 source topology. The dotted `frr1` card marks an external device: exergy-lab.net does
-not create a simulated FRR process, originate its routes, or claim to show its
+not simulate that FRR node, originate its routes, or claim to show its
 live forwarding tables. Click **Launch** to start the browser's `twin1` control
 plane. Its BGP stream goes through the dataplane to `frr1:179`. Session establishment
 and received routes depend on the real FRR peer.

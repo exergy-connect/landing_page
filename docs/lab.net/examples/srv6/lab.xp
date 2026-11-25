@@ -79,7 +79,7 @@ topology:
             nexthop: rr1
     twin1:
       device:
-        type: exergy-lab.net
+        type: exergy_mdr
         ws:
           port: 4242
       module: [bgp, routing, srv6]

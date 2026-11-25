@@ -55,6 +55,71 @@ h1 { margin:0; font-size:clamp(22px,2.6vw,30px); line-height:1.15; letter-spacin
 .pill[data-role="host"] { color:#d7e4ff; background:#243044; }
 .pill[data-role="switch"] { color:#f0b35a; background:#2c2616; }
 .topology[data-layout="vlan"] { display:block; overflow:hidden; }
+.topology[data-layout="map"], .topology.map-topology {
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  min-height:280px;
+  overflow:hidden;
+}
+.topology-view-toggle { display:inline-flex; gap:6px; margin-right:12px; }
+.topology-view-toggle button[aria-pressed="true"] {
+  border-color:var(--green);
+  color:var(--green);
+}
+.map-toolbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-end;
+  gap:12px;
+  margin-bottom:12px;
+  flex:0 0 auto;
+  flex-wrap:wrap;
+}
+.map-hint { margin:0; color:var(--muted); font:12px ui-monospace,monospace; }
+.map-frame {
+  position:relative;
+  flex:1 1 auto;
+  width:100%;
+  min-height:0;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:16px;
+}
+.map-stage { width:100%; height:100%; min-height:0; background:#0c121c; }
+.map-fly-layer {
+  position:absolute;
+  inset:0;
+  overflow:hidden;
+  pointer-events:none;
+  z-index:1050;
+}
+.map-fly-layer .link {
+  position:absolute;
+  left:0;
+  top:0;
+  width:0;
+  height:0;
+  min-height:0;
+  padding:0;
+  overflow:visible;
+}
+.map-fly-layer .packet {
+  left:0;
+  top:0;
+  opacity:0;
+  transform:translate(-50%, -50%);
+  z-index:2;
+}
+.map-marker { background:none !important; border:none !important; }
+.map-marker .router,.map-marker .host,.map-marker .switch {
+  width:132px;
+  padding:8px 10px;
+  box-shadow:0 10px 24px #0008;
+}
+.map-marker h2 { margin:0; font-size:14px; }
+.map-marker .device-heading { margin:0; }
+.map-marker .device-capabilities { margin-top:4px; font-size:11px; }
 .vlan-toolbar { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:12px; flex-wrap:wrap; }
 .vlan-legend { display:flex; flex-wrap:wrap; gap:8px; }
 .tenant-legend { align-self:flex-start; max-width:100%; }
@@ -81,6 +146,7 @@ h1 { margin:0; font-size:clamp(22px,2.6vw,30px); line-height:1.15; letter-spacin
 }
 .vlan-stage { position:absolute; top:0; left:0; transform-origin:0 0; overflow:hidden; }
 .vlan-stage svg { position:absolute; inset:0; overflow:visible; pointer-events:none; z-index:0; }
+.vlan-stage svg.interface-label-layer { z-index:6; }
 .vlan-stage .router,.vlan-stage .host,.vlan-stage .switch {
   position:absolute; width:232px; z-index:1; padding:8px 10px;
   cursor:grab; touch-action:none; user-select:none;
@@ -134,6 +200,11 @@ h1 { margin:0; font-size:clamp(22px,2.6vw,30px); line-height:1.15; letter-spacin
 .inspect-pane th,.inspect-pane td { text-align:left; padding:6px 16px 6px 0; vertical-align:top; white-space:nowrap; }
 .inspect-pane th { color:var(--muted); font-weight:600; border-bottom:1px solid var(--line); }
 .inspect-pane td { border-bottom:1px solid #1a221c; }
+/* EVPN paths: the active (best) copy of a route, and its standby copies. */
+.inspect-pane tr.path-active td { color:var(--green-strong); }
+.inspect-pane tr.path-standby td { color:var(--muted); }
+.inspect-pane tr.path-active td:first-child { box-shadow:inset 2px 0 0 var(--green); padding-left:6px; }
+.inspect-pane tr.path-standby td:first-child { padding-left:6px; }
 .link.short { font-size:10px; }
 .router.established { border-color:#3a7750; box-shadow:0 0 24px #16322280; }
 .router-top,.rib,.controls,.console-head { display:flex; align-items:center; justify-content:space-between; gap:8px; }
@@ -188,7 +259,11 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
 .console-tools { display:flex; align-items:center; gap:14px; }
 .console-filter { display:flex; align-items:center; gap:6px; color:var(--muted); font:600 12px var(--font); cursor:pointer; user-select:none; }
 .console-filter input { margin:0; accent-color:var(--green); }
-.console { flex:1; min-width:0; overflow-y:auto; overflow-x:hidden; margin:0; padding:10px 18px 10px 48px; font:12px/1.65 ui-monospace,monospace; } .console li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .console li::marker { color:#3e4b42; } .console .time { color:#58665d; margin-right:12px; } .console .tx { color:var(--green); } .console .rx { color:#75bfff; } .muted { color:var(--muted); }
+#console-toggle { padding:5px 9px; font-size:11px; }
+.console-wrap.collapsed { min-height:0; }
+.console-wrap.collapsed .console { display:none; }
+.console-wrap.collapsed .console-head { border-bottom:none; }
+.console { flex:1; min-width:0; overflow-y:auto; overflow-x:hidden; margin:0; padding:10px 18px 10px 48px; font:12px/1.65 ui-monospace,monospace; } .console li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .console .log-output { display:block; white-space:pre; overflow-x:auto; color:var(--ink); } .console li::marker { color:#3e4b42; } .console .time { color:#58665d; margin-right:12px; } .console .tx { color:var(--green); } .console .rx { color:#75bfff; } .muted { color:var(--muted); }
 @media(max-width:900px){
   .topology{ grid-template-columns:1fr; }
   .topology[data-layout="vlan"]{ display:block; }
@@ -298,8 +373,86 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
 .disabled-link line { stroke:#ef7070 !important; stroke-dasharray:7 5; filter:none !important; animation:none !important; stroke-opacity:.85 !important; }
 .disabled-link .line { background:#ef7070; box-shadow:none; animation:none; }
 .disabled-link .line i { animation:none; }
-.link-context-menu { position:fixed; z-index:1000; padding:5px; border:1px solid var(--muted); border-radius:8px; background:var(--panel, #16221b); box-shadow:0 6px 20px #0008; }
-.link-context-menu button { display:block; width:100%; text-align:left; }
+/* Node replacement: its own progress window, and the Containerlab login. */
+#replace-dialog, #clab-login-dialog {
+  color:inherit; background:var(--panel, #111a29); border:1px solid #35435a; border-radius:14px; padding:1.25rem 1.5rem;
+  box-shadow:0 24px 60px rgba(0, 0, 0, 0.55);
+}
+#replace-dialog { width:min(76rem, calc(100vw - 2rem)); }
+#replace-dialog[open] { display:flex; flex-direction:column; gap:.9rem; max-height:min(48rem, calc(100vh - 3rem)); }
+#replace-dialog::backdrop, #clab-login-dialog::backdrop { background:rgb(0 0 0 / 55%); backdrop-filter:blur(2px); }
+.replace-head h2 { margin:0; font-size:16px; font-weight:650; letter-spacing:-.01em; }
+.replace-head p { margin:2px 0 0; color:var(--muted); font:12px var(--mono); }
+.replace-log {
+  flex:1; min-height:12rem; margin:0; padding:8px 0; overflow:auto; list-style:none;
+  border:1px solid var(--line); border-radius:10px; background:#0a0f18; font:12px/1.55 var(--mono);
+}
+.replace-log li { display:grid; grid-template-columns:auto 1fr; gap:12px; padding:1px 12px; }
+.replace-log time { color:#4b5a73; }
+.replace-log span { white-space:pre-wrap; overflow-wrap:anywhere; }
+.replace-log .replace-step span { color:var(--ink); }
+.replace-log .replace-plan span { color:var(--amber); padding-left:1.2em; }
+.replace-log .replace-event span { color:#9fb0c8; }
+.replace-log .replace-ok span { color:var(--green-strong); }
+.replace-log .replace-error span { color:#f87171; }
+.replace-log .replace-busy span { color:var(--muted); }
+.replace-log .replace-busy time {
+  width:.8em; height:.8em; margin:.35em 0 0 .2em; border:2px solid #4b5a73; border-top-color:var(--green-strong);
+  border-radius:50%; animation:replace-spin .8s linear infinite;
+}
+@keyframes replace-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .replace-log .replace-busy time { animation:none; } }
+#replace-dialog .export-actions { margin-top:0; }
+#clab-login-dialog { width:min(26rem, calc(100vw - 2rem)); }
+#clab-login-form { display:grid; gap:.55rem; }
+#clab-login-form h2 { margin:0; font-size:16px; }
+#clab-login-form p { margin:0; color:var(--muted); font-size:13px; }
+#clab-login-form label { color:var(--muted); font:600 11px var(--font); letter-spacing:.06em; text-transform:uppercase; }
+#clab-login-form input { border:1px solid var(--line); border-radius:8px; background:#0c121c; color:var(--ink); padding:9px 11px; font:14px var(--font); }
+#clab-login-status:empty { display:none; }
+#clab-login-status { color:var(--muted); font-size:12px; }
+
+/* Context menus: nodes, links and VLANs. */
+.link-context-menu {
+  position:fixed; z-index:1000; min-width:200px; max-width:min(360px, calc(100vw - 16px)); max-height:70vh; overflow:auto;
+  padding:4px; border:1px solid rgba(148, 163, 184, 0.16); border-radius:10px;
+  background:rgba(13, 20, 32, 0.86); backdrop-filter:blur(14px) saturate(140%); -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.35);
+  font:13px/1.35 var(--font); color:var(--ink);
+  transform-origin:top left; animation:context-menu-in .14s var(--ease);
+}
+@keyframes context-menu-in { from { opacity:0; transform:scale(.97) translateY(-2px); } }
+.link-context-menu .context-menu-title {
+  margin:0 0 4px; padding:7px 10px 8px; border-bottom:1px solid var(--line);
+  font:600 12px var(--mono); color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.link-context-menu .context-menu-heading {
+  padding:8px 10px 3px; font:600 10px var(--font); letter-spacing:.09em; text-transform:uppercase; color:var(--muted); opacity:.8;
+}
+.link-context-menu .context-menu-heading:not(:first-child) { margin-top:4px; border-top:1px solid rgba(148, 163, 184, 0.1); }
+.link-context-menu .context-menu-title + .context-menu-heading { margin-top:0; border-top:0; }
+.link-context-menu button {
+  display:flex; align-items:center; gap:8px; width:100%; padding:6px 10px; position:relative;
+  border:0; border-radius:6px; background:transparent; color:var(--ink);
+  font:500 13px/1.35 var(--font); text-align:left; cursor:pointer;
+  transition:background-color .1s ease, color .1s ease;
+}
+.link-context-menu button:hover, .link-context-menu button:focus-visible {
+  outline:none; background:rgba(45, 212, 191, 0.12); color:var(--green-strong);
+}
+.link-context-menu button:active { background:rgba(45, 212, 191, 0.2); }
+.link-context-menu .context-menu-label { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.link-context-menu .context-menu-label.mono { font:12px var(--mono); }
+.link-context-menu [role="menuitemradio"] { padding-left:26px; }
+.link-context-menu [aria-checked="true"]::before {
+  content:""; position:absolute; left:10px; top:50%; width:8px; height:4px; margin-top:-3px;
+  border:solid var(--green); border-width:0 0 1.5px 1.5px; transform:rotate(-45deg);
+}
+.link-context-menu [aria-haspopup="menu"]::after {
+  content:""; flex:none; width:5px; height:5px; margin-right:2px;
+  border:solid currentColor; border-width:1.5px 1.5px 0 0; transform:rotate(45deg); opacity:.55;
+}
+@media (prefers-reduced-motion: reduce) { .link-context-menu { animation:none; } }
 
 /* Local packet capture viewer. */
 #capture-dialog {
@@ -446,6 +599,8 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
 /* Avoid renumbering the retained log on every eviction; skip offscreen rows. */
 .console { list-style:none; padding-left:18px; }
 .console li { content-visibility:auto; contain-intrinsic-size:auto 20px; }
+/* Multi-line device output is taller than the 20px estimate; render it as is. */
+.console li:has(.log-output) { content-visibility:visible; contain-intrinsic-size:none; }
 
 .table-column-filter {
   width: 1.6rem;
@@ -493,6 +648,9 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
 .vlan-stage .router.external { border-style:dotted; }
 .vlan-stage .router.selected { border-color:var(--green); box-shadow:0 0 0 1px #2dd4bf55,0 0 24px #0d948847; }
 .interface-link-label { fill:#b9ccdf; font:10px ui-monospace,monospace; stroke:#0c121c; stroke-width:3px; paint-order:stroke; pointer-events:visiblePainted; cursor:help; }
+/* An address the topology assigns but the device lacks. */
+.interface-link-label tspan.address-missing { fill:#f87171; font-weight:600; }
+#topology [data-node] dd.address-missing { color:#f87171; }
 
 .vlan-legend button.vlan-chip { cursor:pointer; color:inherit; font-weight:normal; text-align:left; }
 .vlan-legend .vlan-focus-clear { padding:4px 10px; border-radius:999px; font:12px var(--mono); line-height:normal; }
@@ -566,3 +724,42 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
   stroke-opacity:1;
 }
 .vlan-stage[data-readable-cards="true"] .router { width:184px; }
+
+/* Keep fabric node names on one line. */
+.vlan-stage[data-tree="true"] h2 { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.vlan-stage[data-tree="true"] .device-heading { flex-wrap:wrap; gap:4px; }
+.vlan-stage[data-tree="true"] .device-identity { flex:1 1 100%; }
+
+/* Hidden route counts should not reserve an empty row in fabric cards. */
+.vlan-stage[data-tree="true"] .router .rib[hidden],
+.vlan-stage[data-tree="true"] .router.external .rib { display:none; }
+.vlan-stage[data-tree="true"] .router .device-capabilities { margin-top:7px; }
+.vlan-stage[data-tree="true"] .router .vlan-badges:empty { display:none; }
+
+/* Vendor branding: each card takes its vendor's two brand colors. The brighter one
+   is the border and icon; the darker one tints the card, so dark brand colors stay
+   visible on this theme. Selected cards keep the selection highlight. */
+.router[data-device="nokia_srlinux"] { --brand-accent:#005aff; --brand-base:#124191; }
+.router[data-device="arista_ceos"] { --brand-accent:#969696; --brand-base:#16325b; }
+.router[data-device="frr"] { --brand-accent:#e5772b; --brand-base:#333534; }
+/* Active lab.net MDR devices: electrifying blue. */
+.router[data-device="exergy_mdr"]:not(.external) { --brand-accent:#00b4ff; --brand-base:#0a2a5c; --brand-glow:0 0 0 1px #00b4ff66,0 0 26px #00b4ff59; }
+.router[data-device]:is([data-device="nokia_srlinux"],[data-device="arista_ceos"],[data-device="frr"],[data-device="exergy_mdr"]:not(.external)):not(.selected) {
+  border-color:var(--brand-accent);
+  background:linear-gradient(145deg,color-mix(in srgb,var(--brand-base) 55%,#101826),#0d1520);
+  box-shadow:var(--brand-glow,0 5px 18px #0004);
+}
+.router[data-device]:is([data-device="nokia_srlinux"],[data-device="arista_ceos"],[data-device="frr"],[data-device="exergy_mdr"]:not(.external)) .router-icon {
+  color:var(--brand-accent); border-color:color-mix(in srgb,var(--brand-accent) 60%,transparent);
+}
+
+/* Provisioning of `configure` nodes: addresses turn from red to green. */
+[data-provision] { --provision:#ef4444; }
+[data-provision=running], [data-provision=retrying], [data-provision=partial] { --provision:#f59e0b; }
+[data-provision=unknown] { --provision:#94a3b8; }
+[data-provision=done] { --provision:#22c55e; }
+[data-provision] .device-router-id, .vlan-stage [data-provision] .device-router-id, [data-provision] dd { color:var(--provision); transition:color .4s ease; }
+.provision-badge { display:inline-block; margin-top:6px; padding:1px 6px; border:1px solid var(--provision); border-radius:999px; color:var(--provision); font:10px ui-monospace,monospace; white-space:nowrap; max-width:100%; overflow:hidden; text-overflow:ellipsis; box-sizing:border-box; }
+[data-provision=running] .provision-badge { animation:provision-pulse 1s ease-in-out infinite alternate; }
+@keyframes provision-pulse { from { opacity:1; } to { opacity:.45; } }
+@media (prefers-reduced-motion:reduce) { [data-provision=running] .provision-badge { animation:none; } }

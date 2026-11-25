@@ -23,7 +23,7 @@ addressing:
 topology:
   layout: tree
   name: ospf-ibgp
-  device: eos
+  device: arista_ceos
   module: [ospf, bgp, vlan, vxlan, evpn]
   ospf:
     source_interface: loopbacks[0]
