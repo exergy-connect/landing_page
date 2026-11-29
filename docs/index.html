@@ -18,6 +18,7 @@
     .example{padding:75px 0 85px}.example-heading{display:flex;justify-content:space-between;align-items:center}.netom{border:1px solid var(--line);padding:8px 12px;font-size:10px}.example-layout{display:grid;grid-template-columns:1fr 1fr;gap:90px;margin-top:44px}.example h2{font-size:clamp(50px,5.5vw,74px);font-weight:400;letter-spacing:-.055em;line-height:1.1;margin:0 0 25px}.example-copy p{font-size:17px;color:var(--muted);line-height:1.7;max-width:405px;margin:0 0 22px}.example-copy p.lead{color:var(--ink);font-size:20px;line-height:1.5}.capabilities{list-style:none;margin:0;padding:0}.capabilities li{border-bottom:1px solid var(--line);padding:17px 0;display:flex;gap:23px;align-items:center;font-size:16px}.capabilities li:first-child{border-top:1px solid var(--line)}.capabilities span{font-family:'Courier New',monospace;font-size:10px;color:var(--accent)}.result{margin-top:46px;display:flex;gap:24px;align-items:flex-start;border-left:2px solid var(--accent);padding:0 0 0 25px}.result p{font-size:21px;line-height:1.5;letter-spacing:-.015em;margin:0;max-width:830px}.result .eyebrow{flex-shrink:0;padding-top:6px}
     .closing{border-top:1px solid var(--line);padding:58px 0 65px;display:flex;justify-content:space-between;align-items:flex-end;gap:35px}.closing h2{font-size:clamp(32px,4vw,53px);font-weight:400;line-height:1.12;letter-spacing:-.045em;margin:19px 0 0}.contact{font-size:15px;text-decoration:none;border-bottom:1px solid var(--ink);padding:0 0 11px;white-space:nowrap}.contact:hover{color:var(--accent);border-color:var(--accent)}footer{border-top:1px solid var(--line);padding:25px 0 30px;display:flex;justify-content:space-between;font-family:'Courier New',monospace;font-size:10px;letter-spacing:.08em;color:var(--muted)}a:focus-visible{outline:2px solid var(--accent);outline-offset:6px}
     .closing h2 .accent{color:var(--accent)}
+    .idea.italia{border-top:1px solid var(--line)}.idea.italia .it-accent{color:#e07a55;font-style:italic}.idea.italia p:last-child{margin-top:34px}
     footer{align-items:center;gap:16px}.footer-links{display:flex;align-items:center;gap:20px}.linkedin-link{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;color:var(--muted);border-radius:3px}.linkedin-link:hover{color:var(--accent)}.linkedin-link svg{display:block;width:18px;height:18px}
     .hero h1 .rainbow,.closing h2 .rainbow{background:linear-gradient(to right,#ff5b5b 0%,#ff9d43 25%,#ffe45c 50%,#55d68b 75%,#599bff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
     .closing h2 .rainbow.color-cycle{animation:color-cycle 2.4s linear 1}
@@ -30,7 +31,7 @@
   <div class="wrap">
     <header>
       <a class="brand" href="#" aria-label="Exergy ∞ Connect home">Exergy <span class="brand-symbol" aria-hidden="true">∞</span> Connect</a>
-      <nav class="nav" aria-label="Main navigation"><a href="#idea">The idea</a><a href="#example">In practice <span class="arrow" aria-hidden="true">↗</span></a></nav>
+      <nav class="nav" aria-label="Main navigation"><a href="#idea">The idea</a><a href="#example">In practice <span class="arrow" aria-hidden="true">↗</span></a><a href="italy/">Italia</a></nav>
       <a class="logo-link" href="#" aria-label="Exergy ∞ Connect home"><img class="brand-logo" src="images/exergy_connect_logo.png" alt="" width="100" height="100"></a>
     </header>
     <main>
@@ -55,6 +56,10 @@
           <ol class="capabilities"><li><span>01</span>Test it at scale</li><li><span>02</span>Test across vendors</li><li><span>03</span>Expose integration problems quickly</li><li><span>04</span>Understand what is actually happening</li><li><span>05</span>Determine what needs to change</li><li><span>06</span>Validate the result</li></ol>
         </div>
         <div class="result"><span class="eyebrow">The result</span><p><strong>A foundation for building and maintaining networks across the service lifecycle—with verified outcomes and progressively less need for human intervention.</strong></p></div>
+      </section>
+      <section class="idea italia" id="italia" aria-labelledby="italia-title">
+        <div class="section-label eyebrow"><span class="number">03 /</span> Exergy Connect Italy</div>
+        <div><h2 id="italia-title">Connection is also human.<br><span class="it-accent">Lingua, cultura, cucina.</span></h2><p>Capability is built by people, and connection goes beyond technology. Exergy Connect Italy is the part of Exergy ∞ Connect that shares the Italian language, culture and food.</p><p>It is the same idea at a smaller scale: something made with care, by hand, that is worth keeping. Our homemade cookies carry the Exergy Connect Italy label, <em>homemade with love</em>.</p><p><a class="contact" href="italy/">Visit Exergy Connect Italy <span class="arrow" aria-hidden="true">↗</span></a></p></div>
       </section>
       <section class="closing" aria-labelledby="closing-title"><div><div class="eyebrow">Potential, realized.</div><h2 id="closing-title">Sustainable<br><span class="rainbow">differentiated</span> <span class="accent">capability.</span></h2></div><a class="contact" href="mailto:exergy.connect@gmail.com">Get in touch <span class="arrow" aria-hidden="true">↗</span></a></section>
     </main>
