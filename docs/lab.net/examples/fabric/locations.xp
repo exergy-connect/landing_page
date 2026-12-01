@@ -10,7 +10,7 @@ headline: "Geographic fabric"
 
 topology:
   name: fabric-locations
-  device: frr
+  device: exergy_mdr
   module: [bgp]
 
   nodes:

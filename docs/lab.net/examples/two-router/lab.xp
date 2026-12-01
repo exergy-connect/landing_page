@@ -19,26 +19,62 @@ topology:
       device: frr
       bgp:
         as: 65001
-        router_id: 10.0.0.1
-        advertise:
-          - ipv4: 203.0.113.0/24
     r2:
       device: frr
       bgp:
         as: 65002
-        router_id: 10.0.0.2
-        advertise:
-          - ipv4: 198.51.100.0/24
 
   links:
-    - interfaces:
+    - r1-r2
+
+  validate:
+    - label: eBGP session is established on both routers
+      wait: { timeoutMs: 15000, intervalMs: 100 }
+      state:
         - node: r1
-          ifname: eth1
-          ipv4: 10.0.0.1/30
+          bgp:
+            - peer: r2
+              asn: r2.asn
+              state: established
         - node: r2
-          ifname: eth1
-          ipv4: 10.0.0.2/30
-      type: p2p
-      prefix:
-        ipv4: 10.0.0.0/30
----
+          bgp:
+            - peer: r1
+              asn: r1.asn
+              state: established
+    - label: r1 has both loopback prefixes
+      wait: { timeoutMs: 15000, intervalMs: 100 }
+      state:
+        - node: r1
+          routes:
+            - prefix: r1.loopback
+              protocol: connected
+            - prefix: r2.loopback
+              protocol: bgp
+              nexthop: r2.ipv4.r1
+    - label: r2 has both loopback prefixes
+      wait: { timeoutMs: 15000, intervalMs: 100 }
+      state:
+        - node: r2
+          routes:
+            - prefix: r2.loopback
+              protocol: connected
+            - prefix: r1.loopback
+              protocol: bgp
+              nexthop: r1.ipv4.r2
+    - label: r1 reaches r2's loopback
+      packet:
+        from: r1
+        type: icmp-echo
+        target: r2.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r2
+    - label: r2 reaches r1's loopback
+      packet:
+        from: r2
+        type: icmp-echo
+        target: r1.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r1
+...

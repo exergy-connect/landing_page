@@ -1,0 +1,8 @@
+{
+  "shellApi": 2,
+  "version": "v1.0.17",
+  "entry": "app.js",
+  "integrity": "sha384-eL4uH/hFnVgSV/o8tnv2TSAot+NippVL/EBz5AKeJ++jJpqxENe/PLJ3jCrSKKlD",
+  "gitCommit": "b535b2965f14f6a526c67e854c379da9edee8980",
+  "browserOnly": true
+}
