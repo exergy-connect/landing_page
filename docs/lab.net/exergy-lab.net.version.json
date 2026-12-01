@@ -1,15 +1,15 @@
 {
   "name": "exergy-lab.net-wasm",
-  "version": "1.0.1+20261201T124559Z.b535b2965f14",
-  "builtAt": "2026-12-01T12:45:59Z",
-  "gitCommit": "b535b2965f14f6a526c67e854c379da9edee8980",
+  "version": "1.0.1+20261201T145227Z.bd7a2fbad571",
+  "builtAt": "2026-12-01T14:52:27Z",
+  "gitCommit": "bd7a2fbad5719b7ed42e348196469d824aa04408",
   "files": {
     "exergy-lab.net.js": {
-      "sha256": "afb4ea0230a83adf201f2f995dfee932884722f1d507a64a729dd9f945c036a0",
+      "sha256": "2fcfaecd79987610e4a74f46b2a961c6498d27c094ad49500aeffd5f3e2e886b",
       "bytes": 19938
     },
     "exergy-lab.net.wasm": {
-      "sha256": "dfb8aef426214b4bf73dc4c2a8858509c2c8e84ecfb6cfe789da5e016a962f20",
+      "sha256": "7e59254f7583169d9d1429b6ee2ad873851efca0a7e954b5df222fd12bc5ac50",
       "bytes": 123201
     }
   }
