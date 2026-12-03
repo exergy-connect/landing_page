@@ -1,0 +1,14 @@
+{
+  "releases": [
+    {
+      "tag": "v1.0.17",
+      "commit": "b535b2965f14f6a526c67e854c379da9edee8980",
+      "path": "v1.0.17/"
+    },
+    {
+      "tag": "v1.0.19",
+      "commit": "bd7a2fbad5719b7ed42e348196469d824aa04408",
+      "path": "v1.0.19/"
+    }
+  ]
+}

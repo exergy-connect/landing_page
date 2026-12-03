@@ -1,0 +1,325 @@
+---
+id: "sr-mpls"
+title: "SR-MPLS"
+summary: "IS-IS Level-2 core with SR-MPLS node SIDs. r1 and r2 reflect EVPN in AS 65100. VRF v1 joins r8 and r9, and VLAN 10 bridges r7 to r10."
+eyebrow: "EXERGY-LAB.NET LAB 16"
+headline: "SR-MPLS core"
+
+# The node graph follows https://github.com/svenuscf/arista-ceos-sr-mpls
+# lab.net allocates interface names and addresses.
+# r1–r6 are one IS-IS Level-2 area. Each core router has an SR-MPLS node SID
+# from SRGB 400000, indexes 1001–1006, the same indexes as the cEOS prefix segments.
+# r1 and r2 are route reflectors in AS 65100. VRF v1 (route target 65100:1)
+# carries r9 (AS 65000) and r8 (AS 65001) as EVPN type-5 routes over those node SIDs.
+# VLAN 10 is an EVPN bridge between r4 and r5 for r7 and r10.
+
+
+addressing:
+  sites:
+    ipv4: 192.0.2.0/16
+    prefix: 24
+
+topology:
+  name: sr-mpls
+  device: exergy_mdr
+  module: [isis, bgp, mpls, vrf, vlan, evpn]
+  bgp:
+    as: 65100
+  evpn:
+    transport: mpls
+  vlans:
+    sites:
+      id: 10
+      mode: bridge
+      pool: sites
+
+  nodes:
+    r1:
+      bgp:
+        rr: true
+      mpls:
+        sr:
+          srgb: 400000
+          index: 1001
+      isis:
+        net: 49.0001.0000.0000.0001.00
+      vrfs:
+        v1:
+          import: ["65100:1"]
+          export: ["65100:1"]
+          evpn:
+            import: ["65100:1"]
+            export: ["65100:1"]
+    r2:
+      bgp:
+        rr: true
+      mpls:
+        sr:
+          srgb: 400000
+          index: 1002
+      isis:
+        net: 49.0001.0000.0000.0002.00
+      vrfs:
+        v1:
+          import: ["65100:1"]
+          export: ["65100:1"]
+          evpn:
+            import: ["65100:1"]
+            export: ["65100:1"]
+    r3:
+      mpls:
+        sr:
+          srgb: 400000
+          index: 1003
+      isis:
+        net: 49.0001.0000.0000.0003.00
+      vrfs:
+        v1:
+          import: ["65100:1"]
+          export: ["65100:1"]
+          evpn:
+            import: ["65100:1"]
+            export: ["65100:1"]
+    r4:
+      mpls:
+        sr:
+          srgb: 400000
+          index: 1004
+      isis:
+        net: 49.0001.0000.0000.0004.00
+    r5:
+      mpls:
+        sr:
+          srgb: 400000
+          index: 1005
+      isis:
+        net: 49.0001.0000.0000.0005.00
+    r6:
+      mpls:
+        sr:
+          srgb: 400000
+          index: 1006
+      isis:
+        net: 49.0001.0000.0000.0006.00
+    r7:
+      device: linux
+      role: host
+    r8:
+      module: [bgp]
+      bgp:
+        as: 65001
+    r9:
+      module: [bgp]
+      bgp:
+        as: 65000
+    r10:
+      device: linux
+      role: host
+
+  links:
+    - r1-r2
+    - r1-r6
+    - r1-r3
+    - interfaces:
+        - node: r1
+          vrf: v1
+        - node: r9
+    - r2-r4
+    - r2-r5
+    - interfaces:
+        - node: r2
+          vrf: v1
+        - node: r9
+    - r3-r4
+    - r3-r6
+    - interfaces:
+        - node: r3
+          vrf: v1
+        - node: r8
+    - r4-r5
+    - vlan.access: sites
+      interfaces:
+        - node: r4
+        - node: r10
+    - r5-r6
+    - vlan.access: sites
+      interfaces:
+        - node: r5
+        - node: r7
+
+  validate:
+    - label: level-2 IS-IS adjacencies cover the core
+      state:
+        - node: r1
+          isis:
+            - peer: r2
+              level: "2"
+              state: up
+            - peer: r3
+              level: "2"
+              state: up
+            - peer: r6
+              level: "2"
+              state: up
+        - node: r2
+          isis:
+            - peer: r1
+              level: "2"
+              state: up
+            - peer: r4
+              level: "2"
+              state: up
+            - peer: r5
+              level: "2"
+              state: up
+        - node: r3
+          isis:
+            - peer: r1
+              level: "2"
+              state: up
+            - peer: r4
+              level: "2"
+              state: up
+            - peer: r6
+              level: "2"
+              state: up
+        - node: r4
+          isis:
+            - peer: r2
+              level: "2"
+              state: up
+            - peer: r3
+              level: "2"
+              state: up
+            - peer: r5
+              level: "2"
+              state: up
+        - node: r5
+          isis:
+            - peer: r2
+              level: "2"
+              state: up
+            - peer: r4
+              level: "2"
+              state: up
+            - peer: r6
+              level: "2"
+              state: up
+        - node: r6
+          isis:
+            - peer: r1
+              level: "2"
+              state: up
+            - peer: r3
+              level: "2"
+              state: up
+            - peer: r5
+              level: "2"
+              state: up
+    - label: each core router learns the other loopbacks from IS-IS
+      state:
+        - node: r1
+          routes:
+            - prefix: r2.loopback
+              protocol: isis
+            - prefix: r3.loopback
+              protocol: isis
+            - prefix: r4.loopback
+              protocol: isis
+            - prefix: r5.loopback
+              protocol: isis
+            - prefix: r6.loopback
+              protocol: isis
+        - node: r6
+          routes:
+            - prefix: r1.loopback
+              protocol: isis
+            - prefix: r2.loopback
+              protocol: isis
+            - prefix: r3.loopback
+              protocol: isis
+            - prefix: r4.loopback
+              protocol: isis
+            - prefix: r5.loopback
+              protocol: isis
+    - label: route reflectors carry the core iBGP mesh in one AS
+      state:
+        - node: r1
+          bgp:
+            - peer: r2
+              state: established
+              asn: r2.asn
+            - peer: r3
+              state: established
+              asn: r3.asn
+            - peer: r4
+              state: established
+              asn: r4.asn
+            - peer: r5
+              state: established
+              asn: r5.asn
+            - peer: r6
+              state: established
+              asn: r6.asn
+        - node: r2
+          bgp:
+            - peer: r3
+              state: established
+              asn: r3.asn
+            - peer: r4
+              state: established
+              asn: r4.asn
+            - peer: r5
+              state: established
+              asn: r5.asn
+            - peer: r6
+              state: established
+              asn: r6.asn
+    - label: customer edges peer into VRF v1
+      state:
+        - node: r8
+          bgp:
+            - peer: r3
+              state: established
+              asn: r3.asn
+        - node: r9
+          bgp:
+            - peer: r1
+              state: established
+              asn: r1.asn
+            - peer: r2
+              state: established
+              asn: r2.asn
+    - label: r1 reaches r4 across the core
+      packet:
+        from: r1
+        type: icmp-echo
+        target: r4.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r4
+    - label: r8 reaches r9 through the EVPN VRF
+      packet:
+        from: r8
+        type: icmp-echo
+        target: r9.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r9
+    - label: r9 reaches r8 through the EVPN VRF
+      packet:
+        from: r9
+        type: icmp-echo
+        target: r8.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r8
+    - label: r7 reaches r10 across the VLAN 10 EVPN bridge
+      packet:
+        from: r7
+        type: icmp-echo
+        target: r10.ipv4.r4
+        expect:
+          type: icmp-echo-reply
+          from: r10
+---

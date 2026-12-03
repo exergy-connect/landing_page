@@ -28,7 +28,8 @@
     "srv6/lab.xp",
     "srv6/static-usid.xp",
     "srv6/flow-label.xp",
-    "netlab/02-ibgp-ebgp-session.xp"
+    "sr-mpls/lab.xp",
+    "csp-mpls/inter-as-option-C.xp"
   ],
   "repos": [
     {
@@ -49,9 +50,13 @@
         "evpn.multihoming/*.{yml,yaml}",
         "gateway/*.{yml,yaml}",
         "isis/*.{yml,yaml}",
+        "lag/0*.{yml,yaml}",
+        "mlag.vtep/*.{yml,yaml}",
         "mpls/*.{yml,yaml}",
         "ospf/*/*.{yml,yaml}",
+        "routing/{0,1,2,3,4,5,6,7,8,9}*.{yml,yaml}",
         "vlan/*.{yml,yaml}",
+        "vrf/{0,1,2,3,4,5,6,7,8,9}*.{yml,yaml}",
         "vxlan/*.{yml,yaml}"
       ]
     }
