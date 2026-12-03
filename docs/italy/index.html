@@ -88,6 +88,15 @@
     .photo figcaption span{display:block;font-family:'Work Sans',sans-serif;font-style:normal;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px}
     .lemon{position:absolute;right:-10px;top:-14px;width:74px;height:74px;rotate:-18deg}
 
+    /* Cake */
+    .kitchen{border-top:1px solid var(--line);padding:clamp(56px,8vw,110px) 0}
+    .kitchen-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,5vw,80px);align-items:center}
+    .kitchen h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:clamp(38px,4.6vw,62px);line-height:1.05;letter-spacing:-.015em;margin:14px 0 22px}
+    .kitchen h2 em{color:var(--terracotta)}
+    .kitchen p{margin:0 0 18px;color:var(--muted);max-width:460px}
+    .kitchen p:first-of-type{color:var(--ink);font-size:19px;line-height:1.55}
+    .photo.cake img{aspect-ratio:1800/1676;object-fit:cover;object-position:center 42%;border-radius:18px 18px 180px 18px}
+
     /* About */
     .about{border-top:1px solid var(--line);padding:clamp(56px,8vw,110px) 0}
     .about-head{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(28px,5vw,72px);margin-bottom:clamp(40px,6vw,72px)}
@@ -130,10 +139,11 @@
     footer a:hover{color:var(--terracotta)}
 
     @media (max-width:900px){
-      .hero{grid-template-columns:1fr}
+      .hero,.kitchen-grid{grid-template-columns:1fr}
       .photo{order:-1}
       .about-head{grid-template-columns:1fr}
       .pillars{grid-template-columns:1fr}
+      .kitchen p{max-width:none}
     }
     @media (max-width:560px){
       header{flex-direction:column;align-items:flex-start;gap:10px}
@@ -214,10 +224,25 @@
             <span class="num">tre</span>
             <h3>Cucina</h3>
             <div class="en">Food</div>
-            <p>Simple ingredients, made with care. Every box of homemade biscotti is baked by hand and finished with our “homemade with love” label.</p>
+            <p>Simple ingredients, made with care. Homemade biscotti and a gluten-free layer cake, both finished by hand and marked with our “homemade with love” label.</p>
             <div class="etym"><b>biscotto</b> — from Latin <i>bis coctus</i>, “twice cooked”, after the way the dough was baked twice so it would keep.</div>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section class="kitchen" aria-labelledby="kitchen-title">
+      <div class="wrap kitchen-grid">
+        <figure class="photo cake">
+          <img src="home_made_cake.jpg" srcset="home_made_cake-900.jpg 900w, home_made_cake.jpg 1800w" sizes="(max-width:900px) 100vw, 50vw" width="1800" height="1676" alt="A homemade gluten-free layer cake with cream frosting and white hydrangeas, finished with an Exergy Connect Italy label that reads thank you, homemade with love.">
+          <figcaption>Torta senza glutine<span>Gluten-free, homemade</span></figcaption>
+        </figure>
+        <div>
+          <div class="eyebrow">From the kitchen</div>
+          <h2 id="kitchen-title">The same label, on a <em>gluten-free cake.</em></h2>
+          <p>Biscotti are not the only thing that leaves this kitchen. A tall gluten-free sponge, layered with cream and topped with white hydrangeas, carries the same Exergy Connect Italy tag: thank you, homemade with love.</p>
+          <p>It is meant for a table, not a shop window. Cut it, pass it around, and stay a little longer.</p>
+        </div>
       </div>
     </section>
 
@@ -233,7 +258,7 @@
       <section class="closing" id="contact" aria-labelledby="closing-title">
         <div class="eyebrow">Get in touch</div>
         <h2 id="closing-title">Let's talk. <em>Scrivici!</em></h2>
-        <p>Write to us (<i lang="it">scrivici</i>) to talk about Italian language, culture, or the recipe behind the cookies.</p>
+        <p>Write to us (<i lang="it">scrivici</i>) to talk about Italian language, culture, or the recipes behind the cookies and the cake.</p>
         <a class="cta" href="mailto:exergy.connect@gmail.com">exergy.connect@gmail.com <span aria-hidden="true">→</span></a>
         <p class="alt-link"><a href="https://exergy-connect.com/">or visit Exergy ∞ Connect ↗</a></p>
       </section>
