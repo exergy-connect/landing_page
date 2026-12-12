@@ -510,6 +510,8 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
   stroke-opacity:.32;
   transition: stroke-opacity .35s var(--ease), filter .35s var(--ease), stroke-width .35s var(--ease);
 }
+.lan-segment line { stroke-width:2.5; stroke-opacity:.32; }
+.lan-segment circle { fill-opacity:.6; }
 .vlan-link.active line {
   stroke: var(--link-live) !important;
   stroke-opacity:1;
@@ -873,6 +875,7 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
 .vlan-stage[data-readable-cards="true"] .router .device-heading h2 { font-size:16px; }
 .vlan-stage[data-readable-cards="true"] .device-capabilities { margin-top:7px; }
 .vlan-stage[data-readable-cards="true"] .rib[hidden] { display:flex !important; visibility:hidden; }
+.vlan-stage[data-readable-cards="true"] .lan-segment line,
 .vlan-stage[data-readable-cards="true"] .vlan-link line {
   stroke-width:calc(2px * var(--card-scale, 1));
   stroke-opacity:.8;
