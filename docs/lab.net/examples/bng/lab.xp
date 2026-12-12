@@ -4,15 +4,24 @@ title: "PPPoE BNG with RADIUS"
 summary: "Two subscribers dial PPPoE into an accel-ppp BNG that authenticates them against FreeRADIUS."
 eyebrow: "EXERGY-LAB.NET LAB"
 headline: "Broadband network gateway"
+require_clab: true
 
-# Realize as containers; PPPoE and RADIUS do not run in the browser simulation.
-# BNG nodes run privileged Alpine containers and install accel-ppp, FreeRADIUS,
-# or pppd on first provisioning. The host needs the pppoe kernel module.
+# PPPoE and RADIUS do not run in the browser simulation: require_clab.
+# The pppoe group's Alpine containers install accel-ppp, FreeRADIUS, or pppd
+# on first provisioning. The host needs the pppoe kernel module.
 # cpe2 gets a fixed Framed-IP-Address; core reaches the pool through bng.
 
 
 topology:
   name: bng
+
+  groups:
+    pppoe:
+      members: [bng, radius, cpe1, cpe2]
+      image: alpine:3.23
+      clab:
+        cmd: sleep infinity
+        privileged: true
 
   nodes:
     core:

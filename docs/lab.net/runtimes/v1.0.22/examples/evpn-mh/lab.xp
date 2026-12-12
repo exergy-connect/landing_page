@@ -1,0 +1,90 @@
+---
+id: "evpn-mh"
+title: "EVPN multihoming"
+summary: "h1 bonds its links to r1 and r2 in one all-active Ethernet Segment. Disable either host uplink to test failover; r3 connects the remote host."
+eyebrow: "EXERGY-LAB.NET LAB 11"
+headline: "EVPN multihoming with host LAG"
+
+# h1 bonds two access links to different VTEPs in the same Ethernet Segment.
+# h2 is single-homed on r3. Disable either h1 uplink to exercise failover.
+topology:
+  name: evpn-mh
+  device: frr
+  module: [vlan, vxlan, ospf, bgp, evpn]
+  vxlan:
+    flooding: evpn
+  vlans:
+    blue:
+      id: 10
+      mode: bridge
+      vni: 10010
+      prefix:
+        ipv4: 192.168.10.0/24
+  nodes:
+    h1:
+      device: linux
+      role: host
+      bonds:
+        bond0:
+          members: [eth1, eth2]
+          mode: 802.3ad
+      validation:
+        actions:
+          - label: ping h2
+            type: ping
+            target: h2.ipv4.r3
+    h2:
+      device: linux
+      role: host
+    r1:
+      bgp:
+        as: 65000
+      bonds:
+        bond0:
+          members: [eth1]
+          evpn:
+            es: host-segment
+            df_preference: 40000
+    r2:
+      bgp:
+        as: 65000
+      bonds:
+        bond0:
+          members: [eth1]
+          evpn:
+            es: host-segment
+    r3:
+      bgp:
+        as: 65000
+  links:
+    - vlan.access: blue
+      interfaces:
+        - node: h1
+        - node: r1
+    - vlan.access: blue
+      interfaces:
+        - node: h1
+        - node: r2
+    - vlan.access: blue
+      interfaces:
+        - node: h2
+        - node: r3
+    - interfaces:
+        - node: r1
+        - node: r2
+    - interfaces:
+        - node: r1
+        - node: r3
+    - interfaces:
+        - node: r2
+        - node: r3
+  validate:
+    - label: Bonded host reaches remote host
+      packet:
+        type: icmp-echo
+        from: h1
+        target: h2.ipv4.r3
+        expect:
+          type: icmp-echo-reply
+          from: h2
+---

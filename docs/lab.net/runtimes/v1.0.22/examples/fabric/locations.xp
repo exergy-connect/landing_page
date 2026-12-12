@@ -1,0 +1,37 @@
+---
+id: "fabric-locations"
+title: "Geographic fabric"
+summary: "Three eBGP peers in Orlando, Houston, and Helsinki on a world map."
+eyebrow: "EXERGY-LAB.NET LAB"
+headline: "Geographic fabric"
+
+# Three sites on the map view. Every node has a city location, so the workbench
+# opens on OpenStreetMap tiles. Switch to Diagram for the usual graph layout.
+
+topology:
+  name: fabric-locations
+  device: exergy_mdr
+  module: [bgp]
+
+  nodes:
+    orlando:
+      location: { city: Orlando, country: US }
+      bgp:
+        as: 65001
+        advertise:
+          - ipv4: 203.0.113.0/24
+    houston:
+      location: { city: Houston, country: US }
+      bgp:
+        as: 65002
+        advertise:
+          - ipv4: 198.51.100.0/24
+    helsinki:
+      location: { city: Helsinki, country: FI }
+      bgp:
+        as: 65003
+        advertise:
+          - ipv4: 192.0.2.0/24
+
+  links: [orlando-houston, houston-helsinki, helsinki-orlando]
+---
