@@ -25,5 +25,9 @@
       "commit": "bc827cedf7e9b47da202887c34acd20b9fffedfa",
       "path": "v1.0.22/"
     }
-  ]
+  ],
+  "main": {
+    "commit": "bc827cedf7e9b47da202887c34acd20b9fffedfa",
+    "path": "snapshots/bc827cedf7e9b47da202887c34acd20b9fffedfa/"
+  }
 }

@@ -1,0 +1,9 @@
+{
+  "shellApi": 2,
+  "version": "main",
+  "entry": "app.js",
+  "integrity": "sha384-rpv7aRmk2tBv4xX2SJ3Qw9E0sth+rJeUd2yz8Oa+Z1wHZzE2uh6yaGVQKwGs3aqD",
+  "gitCommit": "bc827cedf7e9b47da202887c34acd20b9fffedfa",
+  "browserOnly": false,
+  "base": "../snapshots/bc827cedf7e9b47da202887c34acd20b9fffedfa/"
+}
