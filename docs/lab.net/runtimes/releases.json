@@ -24,6 +24,11 @@
       "tag": "v1.0.22",
       "commit": "bc827cedf7e9b47da202887c34acd20b9fffedfa",
       "path": "v1.0.22/"
+    },
+    {
+      "tag": "v1.0.25",
+      "commit": "dea4000d761a175258930c4595de39f85251994c",
+      "path": "v1.0.25/"
     }
   ],
   "main": {

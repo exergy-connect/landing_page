@@ -405,6 +405,9 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
 #clab-nodes[data-state="up"] strong { color:var(--green-strong, var(--green)); }
 #clab-nodes[data-state="partial"] strong { color:var(--amber); }
 #clab-nodes[data-state="down"] strong { color:#f87171; }
+#clab-refresh strong { display:flex; gap:4px; }
+#clab-refresh :is(select, button) { border:1px solid var(--line); border-radius:6px; background:var(--panel); color:var(--muted); padding:1px 6px; font:11px var(--mono); }
+#clab-refresh :is(select, button):focus-visible { outline:2px solid var(--green); outline-offset:2px; }
 .router[data-clab-state="running"] .pill[data-clab], .host[data-clab-state="running"] .pill[data-clab] { color:var(--green-strong, var(--green)); }
 .router[data-clab-state]:not([data-clab-state="running"]) .pill[data-clab] { color:var(--amber); }
 .console-wrap { border:1px solid var(--line); border-radius:14px; overflow:hidden; background:#0c121c; display:flex; flex-direction:column; min-height:160px; max-height:280px; }

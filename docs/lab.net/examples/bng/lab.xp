@@ -7,9 +7,10 @@ headline: "Broadband network gateway"
 require_clab: true
 
 # PPPoE and RADIUS do not run in the browser simulation: require_clab.
-# The pppoe group's Alpine containers install accel-ppp, FreeRADIUS, or pppd
-# on first provisioning. The host needs the pppoe kernel module.
-# cpe2 gets a fixed Framed-IP-Address; core reaches the pool through bng.
+# bng is an FRR router running accel-ppp; the pppoe group's Alpine containers
+# run FreeRADIUS or pppd. Packages install on first provisioning. The host
+# needs the pppoe kernel module. cpe2 gets a fixed Framed-IP-Address; bng
+# advertises the pool to core over eBGP.
 
 
 topology:
@@ -17,7 +18,7 @@ topology:
 
   groups:
     pppoe:
-      members: [bng, radius, cpe1, cpe2]
+      members: [radius, cpe1, cpe2]
       image: alpine:3.23
       clab:
         cmd: sleep infinity
@@ -26,10 +27,18 @@ topology:
   nodes:
     core:
       device: frr
+      module: [bgp]
+      bgp:
+        as: 65000
     server:
       device: linux
     bng:
-      device: linux
+      device: frr
+      module: [bgp]
+      bgp:
+        as: 65001
+      clab:
+        privileged: true
       bng:
         pool: 100.64.0.0/24
         radius: radius
