@@ -29,7 +29,8 @@
     "srv6/static-usid.xp",
     "srv6/flow-label.xp",
     "sr-mpls/lab.xp",
-    "csp-mpls/inter-as-option-C.xp"
+    "csp-mpls/inter-as-option-C.xp",
+    "bng/lab.xp"
   ],
   "repos": [
     {

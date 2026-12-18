@@ -1,0 +1,85 @@
+---
+id: "bng"
+title: "PPPoE BNG with RADIUS"
+summary: "Two subscribers dial PPPoE into an accel-ppp BNG that authenticates them against FreeRADIUS."
+eyebrow: "EXERGY-LAB.NET LAB"
+headline: "Broadband network gateway"
+require_clab: true
+
+# PPPoE and RADIUS do not run in the browser simulation: require_clab.
+# bng is an FRR router running accel-ppp; the pppoe group's Alpine containers
+# run FreeRADIUS or pppd. Packages install on first provisioning. The host
+# needs the pppoe kernel module. cpe2 gets a fixed Framed-IP-Address; bng
+# advertises the pool to core over eBGP.
+
+
+topology:
+  name: bng
+
+  groups:
+    pppoe:
+      members: [radius, cpe1, cpe2]
+      image: alpine:3.23
+      clab:
+        cmd: sleep infinity
+        privileged: true
+
+  nodes:
+    core:
+      device: frr
+      module: [bgp]
+      bgp:
+        as: 65000
+    server:
+      device: linux
+    bng:
+      device: frr
+      module: [bgp]
+      bgp:
+        as: 65001
+      clab:
+        privileged: true
+      bng:
+        pool: 100.64.0.0/24
+        radius: radius
+    radius:
+      device: linux
+      radius: {}
+    cpe1:
+      device: linux
+      pppoe:
+        username: alice@isp.lab
+        secret: alice
+    cpe2:
+      device: linux
+      pppoe:
+        username: bob@isp.lab
+        secret: bob
+        ipv4: 100.64.0.10
+
+  links:
+    - interfaces: [{ node: bng }, { node: cpe1 }, { node: cpe2 }]
+      prefix: false
+    - bng-radius
+    - bng-core
+    - core-server
+
+  # Real pings from the containers. A session exists only after RADIUS accepts
+  # the subscriber; waits cover package installation and PPPoE discovery.
+  validate:
+    - label: bng reaches the RADIUS server
+      wait: { timeoutMs: 120000, intervalMs: 2000 }
+      ping: { from: bng, target: radius.ipv4.bng }
+    - label: alice@isp.lab has a PPPoE session (PPP gateway answers)
+      wait: { timeoutMs: 120000, intervalMs: 2000 }
+      ping: { from: cpe1, target: 100.64.0.1 }
+    - label: bob@isp.lab has a PPPoE session (PPP gateway answers)
+      wait: { timeoutMs: 120000, intervalMs: 2000 }
+      ping: { from: cpe2, target: 100.64.0.1 }
+    - label: alice reaches the server through bng and core
+      ping: { from: cpe1, target: server.ipv4.core, count: 3 }
+    - label: bob reaches the server through bng and core
+      ping: { from: cpe2, target: server.ipv4.core, count: 3 }
+    - label: the server reaches bob at his RADIUS Framed-IP-Address
+      ping: { from: server, target: 100.64.0.10, count: 3 }
+...

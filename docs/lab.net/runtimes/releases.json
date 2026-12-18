@@ -9,6 +9,30 @@
       "tag": "v1.0.19",
       "commit": "bd7a2fbad5719b7ed42e348196469d824aa04408",
       "path": "v1.0.19/"
+    },
+    {
+      "tag": "v1.0.20",
+      "commit": "d38863d32a9513d85c778c419cc76d1781ba98b2",
+      "path": "v1.0.20/"
+    },
+    {
+      "tag": "v1.0.21",
+      "commit": "796d6f5b80d00e62da8fe63fc1bbb0d4cadc591f",
+      "path": "v1.0.21/"
+    },
+    {
+      "tag": "v1.0.22",
+      "commit": "bc827cedf7e9b47da202887c34acd20b9fffedfa",
+      "path": "v1.0.22/"
+    },
+    {
+      "tag": "v1.0.25",
+      "commit": "dea4000d761a175258930c4595de39f85251994c",
+      "path": "v1.0.25/"
     }
-  ]
+  ],
+  "main": {
+    "commit": "dea4000d761a175258930c4595de39f85251994c",
+    "path": "snapshots/dea4000d761a175258930c4595de39f85251994c/"
+  }
 }

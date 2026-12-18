@@ -1,0 +1,61 @@
+---
+id: "fabric-tola"
+title: "TOLA fabric"
+summary: "Cloudflare PoPs in Texas and Oklahoma City, plus virtual sites in Louisiana and Arkansas."
+eyebrow: "EXERGY-LAB.NET LAB"
+headline: "TOLA fabric"
+
+# Real Cloudflare PoP cities in Texas and Oklahoma, with virtual sites for
+# Louisiana and Arkansas (no public Cloudflare PoPs there).
+
+topology:
+  name: fabric-tola
+  device: frr
+  module: [bgp]
+
+  nodes:
+    aus:
+      location: { city: Austin, country: US }
+      bgp:
+        as: 65001
+        advertise:
+          - ipv4: 203.0.113.0/24
+    dfw:
+      location: { city: Dallas, country: US }
+      bgp:
+        as: 65002
+        advertise:
+          - ipv4: 198.51.100.0/24
+    iah:
+      location: { city: Houston, country: US }
+      bgp:
+        as: 65003
+        advertise:
+          - ipv4: 192.0.2.0/24
+    sat:
+      location: { city: San Antonio, country: US }
+      bgp:
+        as: 65004
+        advertise:
+          - ipv4: 198.18.0.0/24
+    okc:
+      location: { city: Oklahoma City, country: US }
+      bgp:
+        as: 65005
+        advertise:
+          - ipv4: 198.19.0.0/24
+    msy:
+      location: { city: New Orleans, country: US }
+      bgp:
+        as: 65006
+        advertise:
+          - ipv4: 198.51.0.0/24
+    lit:
+      location: { city: Little Rock, country: US }
+      bgp:
+        as: 65007
+        advertise:
+          - ipv4: 203.0.112.0/24
+
+  links: [aus-dfw, dfw-iah, iah-sat, sat-aus, dfw-okc, iah-msy, dfw-lit, okc-lit]
+---
