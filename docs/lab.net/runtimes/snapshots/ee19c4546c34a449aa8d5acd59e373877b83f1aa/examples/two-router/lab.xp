@@ -1,0 +1,80 @@
+---
+id: "two-router"
+title: "Two-router BGP"
+summary: "Two eBGP peers exchange OPEN, KEEPALIVE, and IPv4 UPDATEs over a virtual byte stream."
+eyebrow: "EXERGY-LAB.NET LAB 01"
+headline: "Two-router BGP"
+
+# Foundation demo: two eBGP peers over a virtual byte stream.
+# The browser instantiates device: frr nodes as JS wrappers around the BGP WASM core.
+
+
+topology:
+  device: frr
+  module: [bgp]
+  name: two-router
+
+  nodes:
+    r1:
+      device: frr
+      bgp:
+        as: 65001
+    r2:
+      device: frr
+      bgp:
+        as: 65002
+
+  links:
+    - r1-r2
+
+  validate:
+    - label: eBGP session is established on both routers
+      wait: { timeoutMs: 15000, intervalMs: 100 }
+      state:
+        - node: r1
+          bgp:
+            - peer: r2
+              asn: r2.asn
+              state: established
+        - node: r2
+          bgp:
+            - peer: r1
+              asn: r1.asn
+              state: established
+    - label: r1 has both loopback prefixes
+      wait: { timeoutMs: 15000, intervalMs: 100 }
+      state:
+        - node: r1
+          routes:
+            - prefix: r1.loopback
+              protocol: connected
+            - prefix: r2.loopback
+              protocol: bgp
+              nexthop: r2.ipv4.r1
+    - label: r2 has both loopback prefixes
+      wait: { timeoutMs: 15000, intervalMs: 100 }
+      state:
+        - node: r2
+          routes:
+            - prefix: r2.loopback
+              protocol: connected
+            - prefix: r1.loopback
+              protocol: bgp
+              nexthop: r1.ipv4.r2
+    - label: r1 reaches r2's loopback
+      packet:
+        from: r1
+        type: icmp-echo
+        target: r2.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r2
+    - label: r2 reaches r1's loopback
+      packet:
+        from: r2
+        type: icmp-echo
+        target: r1.loopback
+        expect:
+          type: icmp-echo-reply
+          from: r1
+...
