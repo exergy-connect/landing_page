@@ -506,6 +506,34 @@ button { border:0; border-radius:9px; background:var(--green); color:#042f2e; pa
   font: 12px/1.45 ui-monospace, monospace;
   white-space: pre;
 }
+#node-config-dialog {
+  width: min(72rem, calc(100vw - 2rem));
+  height: min(80vh, 48rem);
+  max-height: calc(100vh - 2rem);
+  color: inherit;
+  background: var(--panel, #111a29);
+  border: 1px solid #35435a;
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+}
+#node-config-dialog[open] { display:flex; flex-direction:column; }
+#node-config-dialog::backdrop { background:rgb(0 0 0 / 65%); }
+#node-config-dialog .source-toolbar { flex:none; }
+#node-config-dialog .source-toolbar > div { align-items:center; flex-wrap:wrap; }
+#node-config-status { color:var(--muted); font-size:12px; }
+#node-config-files { flex:1 1 auto; overflow:auto; margin-top:.8rem; }
+#node-config-files section + section { margin-top:1rem; }
+#node-config-files h3 { margin:0 0 .35rem; color:var(--muted); font:600 11px var(--mono); }
+#node-config-files pre {
+  overflow:auto;
+  margin:0;
+  padding:.9rem;
+  border-radius:10px;
+  background:#0c121c;
+  color:var(--ink);
+  font:12px/1.45 ui-monospace,monospace;
+  white-space:pre;
+}
 
 /* Link carrier controls, including SVG links in draggable topologies. */
 .vlan-link line {
