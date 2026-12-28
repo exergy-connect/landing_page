@@ -1,0 +1,77 @@
+---
+id: "evpn"
+title: "EVPN VXLAN"
+summary: "The same bridge VLAN, with flood lists and remote MACs learned from EVPN after the BGP session is up."
+eyebrow: "EXERGY-LAB.NET LAB 07"
+headline: "EVPN VXLAN"
+
+# EVPN VXLAN. h1 and h2 share one bridge VLAN.
+# r1 and r2 share overlay AS 65000 and present a unique local-as on the
+# underlay, so that session is eBGP and advertises the VTEP loopbacks.
+# EVPN rides iBGP between those loopbacks: inclusive-multicast routes build
+# the flood list, and host MACs are advertised as MAC/IP routes.
+# Unknown unicast is not flooded.
+
+
+topology:
+  name: evpn
+  module: [vlan, vxlan, bgp, evpn]
+  device: frr
+
+  vxlan:
+    flooding: evpn
+
+  vlans:
+    blue:
+      id: 10
+      mode: bridge
+      vni: 10010
+      prefix:
+        ipv4: 192.168.10.0/24
+
+  nodes:
+    h1:
+      device: linux
+      role: host
+      validation:
+        actions:
+          - label: ping h2
+            type: ping
+            target: h2.ipv4.r2
+    h2:
+      device: linux
+      role: host
+    r1:
+      device: frr
+      bgp:
+        as: 65000
+        local_as: 65001
+    r2:
+      device: frr
+      bgp:
+        as: 65000
+        local_as: 65002
+
+  links:
+    - vlan.access: blue
+      interfaces:
+        - node: h1
+          ifname: eth1
+        - node: r1
+          ifname: eth1
+    - vlan.access: blue
+      interfaces:
+        - node: h2
+          ifname: eth1
+        - node: r2
+          ifname: eth1
+    - interfaces:
+        - node: r1
+          ifname: eth2
+          ipv4: 10.1.1.1/30
+        - node: r2
+          ifname: eth2
+          ipv4: 10.1.1.2/30
+      prefix:
+        ipv4: 10.1.1.0/30
+---

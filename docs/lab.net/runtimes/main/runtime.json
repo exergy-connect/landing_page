@@ -2,8 +2,8 @@
   "shellApi": 2,
   "version": "main",
   "entry": "app.js",
-  "integrity": "sha384-fEu34AN5mVi0X5tn0VmWKxC2UZdN8emx12LNO3PnDM954DMqMJGuYzaI5PaPICPf",
-  "gitCommit": "ee19c4546c34a449aa8d5acd59e373877b83f1aa",
+  "integrity": "sha384-MKF4lbU4Tx1kiWBmNJ3okbfYm8AQyI0k/F6x2Jq7YR3TPWY8BL+IW20G5HyzbhEV",
+  "gitCommit": "3aa178777261f72d8b4cb86949614ed3768f87e5",
   "browserOnly": false,
-  "base": "../snapshots/ee19c4546c34a449aa8d5acd59e373877b83f1aa/"
+  "base": "../snapshots/3aa178777261f72d8b4cb86949614ed3768f87e5/"
 }
